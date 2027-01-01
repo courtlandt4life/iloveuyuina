@@ -44,11 +44,23 @@ const vinyl = document.getElementById('vinyl');
 const progressBar = document.getElementById('progress-bar');
 const songCaption = document.querySelector('.song-caption');
 
-function toggleAudio() {
+function setAudioSrc(src) {
+  if (!audio) return;
+  audio.src = src;
+  audio.load();
+}
+
+async function toggleAudio() {
+  if (!audio) return;
   if (audio.paused) {
-    audio.play();
-    playBtn.textContent = '⏸';
-    vinyl.classList.add('spinning');
+    try {
+      await audio.play();
+      playBtn.textContent = '⏸';
+      vinyl.classList.add('spinning');
+    } catch (err) {
+      playBtn.textContent = '▶';
+      vinyl.classList.remove('spinning');
+    }
   } else {
     audio.pause();
     playBtn.textContent = '▶';
